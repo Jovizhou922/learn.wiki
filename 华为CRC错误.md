@@ -1,5 +1,7 @@
 CRC错误
+
 <S5700>dis int bri 查看端口状态显示G0/0/18 inerrors
+
 PHY: Physical
 *down: administratively down
 (l): loopback
@@ -14,6 +16,7 @@ Interface                   PHY   Protocol InUti OutUti   inErrors  outErrors
 GigabitEthernet0/0/18       up    up       2.10%  0.24%     214643          0
 
 <S5700>dis int g0/0/18 查看接口信息
+
 GigabitEthernet0/0/18 current state : UP
 Line protocol current state : UP
 Description:Connect To C2960-05->G0/2
