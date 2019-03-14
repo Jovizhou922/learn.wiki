@@ -3,7 +3,6 @@ CRC错误
 <S5700>dis int bri 查看端口状态显示G0/0/18 inerrors
 
 PHY: Physical
-
 *down: administratively down 
 
 (l): loopback
