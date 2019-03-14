@@ -92,4 +92,6 @@ Interfaces that will be enabled at the next timeout:
 Interface Errdisable reason Time left（sec）
 
 （config）#errdisable recovery cause bpduguard 出现errdisable后自动恢复的项
+（config）#errdisable recovery interval ?恢复时间
 
+sw1#udld reset 如果产生err-disable的原因是udld,可用此命令
