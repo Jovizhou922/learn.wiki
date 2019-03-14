@@ -4,7 +4,6 @@ CRC错误
 
 PHY: Physical
 *down: administratively down 
-
 (l): loopback
 (s): spoofing
 (E): E-Trunk down
