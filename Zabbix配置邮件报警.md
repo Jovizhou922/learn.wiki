@@ -10,7 +10,7 @@ set smtp=smtp.163.com
 
 set smtp-auth-user=test@163.com
 
-set smtp-auth-password= **邮箱密码&需要授权码的配置授权码**
+set smtp-auth-password= **不需要授权码的邮箱写邮箱密码&需要授权码的配置授权码**
 
 set smtp-auth=login
 
