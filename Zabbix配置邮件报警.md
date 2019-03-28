@@ -49,6 +49,77 @@ chown -R zabbix.zabbix /usr/lib/zabbix/
  ./mailx.sh test@163.com "test" "test"   //测试发邮件脚本是否可以正常工作 //此条尽量手动输入，复制进去有可能会发送不成功
 
 
+********************************************************************************************************************
+
+Zabbix web配置
+
+**管理-报警媒介类型-创建媒体类型**
+
+名称：Zabbix-alert //自定义
+
+类型：脚本
+
+脚本名称：mailx.sh //之前创建的脚本名称
+
+脚本参数：{ALERT.SENDTO}  {ALERT.SUBJECT}  {ALERT.MESSAGE}  //添加此三项参数，分别为发送地址、主题、信息
+
+**管理-用户-Admin-报警媒介**
+
+类型：Zabbix-alert //选择上面刚创建的媒体类型
+
+收件人：test1@163.com //接收报警邮件地址
+
+其他内容保持默认或根据需求进行配置
+
+**配置完成后点击“更新”**
+
+**配置-动作-创建动作**
+
+# 动作
+
+名称：Mailx
+
+新的触发条件：主机群组、= 、test“此处更换为已创建的需要监控的对象群组”
+
+# 操作
+
+默认操作步骤持续时间：60 
+
+默认标题：{TRIGGER.STATUS}:{TRIGGER.NAME}
+
+消息内容：  
+  告警主机:{HOST.NAME}  告警 IP:{HOST.IP}  告警时间:{EVENT.DATE}-{EVENT.TIME}  告警等级:{TRIGGER.SEVERITY}  告警信息:{TRIGGER.NAME}:{ITEM.VALUE}  事件ID:{EVENT.ID} //收到的报警邮件的详细类型
+
+操作步骤细节 
+
+操作类型：发送消息
+
+发送到用户：Admin (Zabbix Administrator)
+
+仅送到：Zabbix-alert //此处需要选择
+
+# 恢复操作
+
+默认标题：{TRIGGER.STATUS}:{TRIGGER.NAME}
+
+消息内容：
+  告警主机:{HOST.NAME}  告警 IP:{HOST.IP}  告警时间:{EVENT.DATE}-{EVENT.TIME}  告警等级:{TRIGGER.SEVERITY}  告警信息:{TRIGGER.NAME}:{ITEM.VALUE}  事件ID:{EVENT.ID} //收到的报警邮件的详细类型
+
+操作步骤细节 
+
+操作类型：发送消息
+
+发送到用户：Admin (Zabbix Administrator)
+
+仅送到：Zabbix-alert //此处需要选择
+
+systemctl restart zabbix-server //重启服务
+
+
+
+
+
+
 
 
 
