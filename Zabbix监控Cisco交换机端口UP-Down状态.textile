@@ -1,0 +1,15 @@
+**配置-主机-监控项-创建监控项**
+名称：Port-Status
+类型：SNMPV2客户端
+键值：ifoperstatus.10616
+主机接口：IP地址
+SNMP OID：.1.3.6.1.2.1.2.2.1.8.10616
+SNMP community：团体名称
+查看值：IF-MIB::ifOperStatus
+
+**触发器-创建触发器**
+名称：Port-Status
+表达式：{C2960X-03:ifoperstatus.10616.last()}>=2 //添加，选择上面创建的监控项，last()-最后的T值，结果>=2
+
+**图形-创建图形**
+监控项：Port-Status //选择上面创建的监控项
