@@ -53,7 +53,7 @@ chown -R zabbix.zabbix /usr/lib/zabbix/
 
 Zabbix web配置
 
-**管理-报警媒介类型-创建媒体类型**
+# **管理-报警媒介类型-创建媒体类型**
 
 名称：Zabbix-alert //自定义
 
@@ -63,7 +63,7 @@ Zabbix web配置
 
 脚本参数：{ALERT.SENDTO}  {ALERT.SUBJECT}  {ALERT.MESSAGE}  //添加此三项参数，分别为发送地址、主题、信息
 
-**管理-用户-Admin-报警媒介**
+# **管理-用户-Admin-报警媒介**
 
 类型：Zabbix-alert //选择上面刚创建的媒体类型
 
@@ -75,13 +75,13 @@ Zabbix web配置
 
 **配置-动作-创建动作**
 
-# 动作
+**动作**
 
 名称：Mailx
 
 新的触发条件：主机群组、= 、test“此处更换为已创建的需要监控的对象群组”
 
-# 操作
+**操作**
 
 默认操作步骤持续时间：60 
 
@@ -98,7 +98,7 @@ Zabbix web配置
 
 仅送到：Zabbix-alert //此处需要选择
 
-# 恢复操作
+**恢复操作**
 
 默认标题：{TRIGGER.STATUS}:{TRIGGER.NAME}
 
